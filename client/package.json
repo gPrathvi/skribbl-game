@@ -1,0 +1,29 @@
+{
+  "name": "skribbl-client",
+  "version": "1.0.0",
+  "private": true,
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "socket.io-client": "^4.8.1"
+  },
+  "scripts": {
+    "dev": "npx vite --port 7001 --open",
+    "dev:7002": "npx vite --port 7002 --open",
+    "build": "npx vite build",
+    "preview": "npx vite preview --open",
+
+    "start": "npx vite --port 7001 --open",
+    "start:safe": "npx parcel@2.9.3 serve src/index.html --port 7001 --open --no-cache",
+    "start:win": "set PARCEL_WORKERS=0&& npx parcel@2.9.3 serve src/index.html --port 7001 --open",
+    "start:win:safe": "set PARCEL_WORKERS=0&& npx parcel@2.9.3 serve src/index.html --port 7001 --open --no-cache",
+    "start:clear": "set NODE_OPTIONS=&& set PARCEL_WORKERS=0&& if exist .parcel-cache rmdir /s /q .parcel-cache && npx parcel@2.9.3 serve src/index.html --port 7001 --open --no-cache",
+    "start:7002": "npx parcel@2.9.3 serve src/index.html --port 7002 --open",
+    "start:clear:7002": "set NODE_OPTIONS=&& set PARCEL_WORKERS=0&& if exist .parcel-cache rmdir /s /q .parcel-cache && npx parcel@2.9.3 serve src/index.html --port 7002 --open --no-cache"
+  },
+  "devDependencies": {
+    "parcel": "^2.9.3",
+    "vite": "^5.4.0",
+    "@vitejs/plugin-react": "^4.3.0"
+  }
+}
