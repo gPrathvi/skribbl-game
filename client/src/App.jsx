@@ -322,6 +322,25 @@ export default function App() {
           <Chat socket={socket} roomId={roomId} name={name} messages={messages} />
         </div>
       )}
+      {/* Footer / Developer info - show only on join screen */}
+      {(!roomId || !name) && (
+      <footer className="footer" style={{
+        marginTop: '1rem', padding: '12px 16px', borderRadius: 12,
+        display: 'flex', justifyContent: 'space-between', alignItems: 'center',
+        background: 'var(--bg-elev)', color: 'var(--muted)'
+      }}>
+        <div>
+          <strong style={{ color: 'var(--text)' }}>Skribbl Clone</strong> · A realtime drawing and guessing game
+        </div>
+        <div>
+          Developer: <strong style={{ color: 'var(--text)' }}>Jai Gowda</strong>
+          <span style={{ margin: '0 8px' }}>·</span>
+          Email: <a href="mailto:jaigowda65@gmail.com" style={{ color: 'var(--accent-2)' }}>jaigowda65@gmail.com</a>
+          <span style={{ margin: '0 8px' }}>·</span>
+          Phone: <a href="tel:+917015656565" style={{ color: 'var(--accent)' }}>+91 70156 56565</a>
+        </div>
+      </footer>
+      )}
     </div>
   );
 }

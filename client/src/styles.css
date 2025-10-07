@@ -1,3 +1,40 @@
+:root {
+  --bg: #0d1117;
+  --bg-elev: #151b23;
+  --card: #1b2230;
+  --card-2: #222a3a;
+  --text: #e6edf3;
+  --muted: #c0c7d2;
+  --accent: #3dd68c; /* green */
+  --accent-2: #6e8bff; /* blue/purple */
+}
+
+html, body, #root { height: 100%; }
+body {
+  background: #f7faff;
+  color: #333;
+}
+/* Subtle doodle pattern overlay */
+body::before { display: none; } /* overlay removed */
+/* body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.12;
+  /* background pattern removed for bright mode */ /*,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'><g fill='none' stroke='%2390a0d0' stroke-width='1.6' opacity='0.6'>
+  <path d='M10 25c18-12 42-12 60 0s42 12 60 0 42-12 60 0'/>
+  <circle cx='40' cy='170' r='12'/>
+  <rect x='150' y='140' width='22' height='14' rx='3'/> <!-- car body -->
+  <circle cx='156' cy='156' r='3'/>
+  <circle cx='166' cy='156' r='3'/> <!-- wheels -->
+  <path d='M35 60 l20 -8 l4 10 l-20 8 z'/> <!-- brush tip -->
+  <path d='M20 110l24-14 24 14-24 14z'/> <!-- diamond -->
+  <path d='M120 70 q8 -6 16 0 q8 6 16 0'/> <!-- wave -->
+</g></svg>");
+  background-repeat: repeat;
+}
+
 @import url('https://fonts.googleapis.com/css2?family=Fredoka+One:wght@400&family=Nunito:wght@400;600;700;800&display=swap');
 
 * {
@@ -391,6 +428,20 @@ body {
 }
 
 /* Canvas Styles */
+
+/* Bright theme tweaks for inputs and chat */
+.chat-input input {
+  background: #fff;
+  color: #333;
+  border: 2px solid #e1e8ed;
+}
+.messages .message {
+  background: #f8f9fa;
+  border: none;
+}
+.message.correct { background: rgba(76,195,138,0.18) !important; color: #b5f5d6; }
+.message.system { background: rgba(124,147,255,0.16) !important; color: #d6dcff; }
+
 .canvas-container {
   flex: 1;
   display: flex;
@@ -611,7 +662,7 @@ canvas:hover {
 }
 
 .chat-header {
-  background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+  background: linear-gradient(135deg, #253567 0%, #1b3dff 100%);
   color: white;
   padding: 1rem;
   text-align: center;
@@ -748,6 +799,79 @@ canvas:hover {
 }
 
 /* Responsive Design */
+
+/* Removed forced dark surfaces per request: stick to light cards with dark blue background */
+/* Force dark surfaces across main panels */
+/*
+  background: var(--card);
+  color: var(--text);
+  border: 1px solid rgba(255,255,255,0.06);
+}
+*/
+.players-list .player-item {
+  background: white;
+  border: none;
+}
+/* Darken scrollbars */
+.messages::-webkit-scrollbar-track { background: #f1f1f1; }
+.messages::-webkit-scrollbar-thumb { background: #4facfe; }
+
+
+/* Phone optimizations */
+@media (max-width: 768px) {
+  .word, .current-word, .word-blanks { font-size: 1.35rem; line-height: 1.4; letter-spacing: 0.15rem; }
+  .canvas-container { margin: 6px; }
+  .chat { max-height: 45vh; }
+  .messages { font-size: 1rem; }
+  .player-item { padding: 10px; }
+  .btn, .btn-secondary, .action-btn, .chat-send { padding: 10px 12px; font-size: 0.95rem; }
+}
+@media (max-width: 420px) {
+  .word, .current-word, .word-blanks { font-size: 1.5rem; }
+  .chat { max-height: 50vh; }
+}
+
+
+/* Extra mobile-friendly adjustments */
+@media (max-width: 768px) {
+  .game {
+    gap: 12px;
+  }
+  .current-word, .word-blanks {
+    font-size: 1.35rem;
+    letter-spacing: 0.18rem;
+    padding: 0.8rem;
+  }
+  .canvas-container {
+    margin: 0.5rem;
+  }
+  .chat {
+    width: 100%;
+    height: auto;
+    max-height: 45vh;
+    margin: 0 0.5rem 0.5rem 0.5rem;
+  }
+  .messages {
+    font-size: 1rem;
+  }
+  .player-item {
+    padding: 10px;
+  }
+  .btn, .btn-secondary, .action-btn, .chat-send {
+    padding: 10px 12px;
+    font-size: 0.95rem;
+  }
+}
+
+@media (max-width: 420px) {
+  .current-word, .word-blanks {
+    font-size: 1.45rem;
+  }
+  .chat {
+    max-height: 50vh;
+  }
+}
+
 @media (max-width: 1200px) {
   .game {
     flex-direction: column;
